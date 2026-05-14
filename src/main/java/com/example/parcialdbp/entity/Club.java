@@ -4,18 +4,13 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.data.annotation.Reference;
-import com.example.parcialdbp.entity.user;
-import com.example.parcialdbp.entity.Categoria;
-
 
 @Entity
-@Table(name = "users")
+@Table(name = "clubs")
 @Getter
 @Setter
 @NoArgsConstructor
-
-public class club {
+public class Club {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
@@ -30,9 +25,12 @@ public class club {
     @Column(nullable = false)
     private Categoria categoria;
 
-    @Column()
-    @Reference()
-    private Long presidentId;
+    @ManyToOne
+    @JoinColumn(name = "president_id", nullable = false)
+    private User president;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Status status;
 
 }
